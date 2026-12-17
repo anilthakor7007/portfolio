@@ -1,4 +1,4 @@
-// Every word on the site lives here. /admin edits a copy of this object in MongoDB.
+// Every word on the site lives here. /admin edits a copy of this object in Supabase.
 // Fields left out of the saved copy fall back to these defaults.
 
 export type Chip = string;
@@ -169,7 +169,7 @@ export const defaultContent: SiteContent = {
       P('Contactly', 'Contact manager with sign-in.', 'React · Redux Toolkit · Express · MongoDB', 'https://contactly-frontend.vercel.app/', 'Contactly is a contact manager with sign-in. You keep your contacts in one place and add, edit or remove them. The front end uses React with Redux Toolkit, and the API runs on Express with MongoDB.'),
       P('Nasarna Admin', 'Admin dashboard for a donation trust.', 'React · Tailwind · Redux Toolkit', 'https://nasarna-helping-hand-donation-trust.vercel.app/auth/login', "The admin dashboard for the Nasarna Helping Hand donation trust. The trust's team signs in here to manage what runs behind the public donation site."),
       P('Nasarna Donation Site', 'Public site where donors give.', 'React · Tailwind', 'https://nasarna-donation-website.vercel.app/', "The public website of the Nasarna Helping Hand donation trust, where people learn about the trust's work and give. It is built to work with the admin dashboard."),
-      P('Portfolio + Aira', 'This site and its AI assistant.', 'Next.js · MongoDB · AI chat', '#top', "This website. It brings my code and my music together in one place, and Aira, the AI assistant, answers visitors' questions about my projects, skills and music. Every section is editable from my own admin panel."),
+      P('Portfolio + Aira', 'This site and its AI assistant.', 'Next.js · Supabase · AI chat', '#top', "This website. It brings my code and my music together in one place, and Aira, the AI assistant, answers visitors' questions about my projects, skills and music. Every section is editable from my own admin panel."),
       P('Simon Says', 'Memory game.', 'HTML · CSS · JavaScript', 'https://simon-says-game-khaki.vercel.app/', 'The classic memory game. The game flashes a pattern of colours that grows every round, and you repeat it back without a mistake.'),
       P('Snake', 'Classic snake game.', 'HTML · CSS · JavaScript', 'https://snake-game-dusky-five.vercel.app/', 'The classic snake game. You steer the snake to eat food and grow longer, without running into yourself.'),
     ],

@@ -1,19 +1,17 @@
 import { unstable_cache } from 'next/cache';
 import { defaultContent, mergeContent, type SiteContent } from './content';
-import { getDb, hasDb } from './db';
-
-type ContentDoc = { _id: string; data: unknown; updatedAt: Date };
+import { getDb, hasDb } from './supabase';
 
 export const CONTENT_TAG = 'site-content';
 
 async function load(): Promise<SiteContent> {
   if (!hasDb()) return defaultContent;
   try {
-    const db = await getDb();
-    const doc = await db.collection<ContentDoc>('content').findOne({ _id: 'site' });
-    return mergeContent(doc?.data);
+    const { data, error } = await getDb().from('site_content').select('data').eq('id', 'site').maybeSingle();
+    if (error) throw error;
+    return mergeContent(data?.data);
   } catch (err) {
-    console.error('Could not read content from MongoDB, showing the defaults.', err);
+    console.error('Could not read content from Supabase, showing the defaults.', err);
     return defaultContent;
   }
 }
@@ -25,10 +23,8 @@ export const getContent = unstable_cache(load, ['site-content'], { tags: [CONTEN
 export const getContentFresh = load;
 
 export async function saveContent(data: SiteContent): Promise<void> {
-  const db = await getDb();
-  await db.collection<ContentDoc>('content').updateOne(
-    { _id: 'site' },
-    { $set: { data: mergeContent(data), updatedAt: new Date() } },
-    { upsert: true },
-  );
+  const { error } = await getDb()
+    .from('site_content')
+    .upsert({ id: 'site', data: mergeContent(data), updated_at: new Date().toISOString() });
+  if (error) throw new Error(error.message);
 }

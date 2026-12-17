@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { getDb, hasDb } from '@/lib/db';
+import { getDb, hasDb } from '@/lib/supabase';
 
 export const runtime = 'nodejs';
 
@@ -40,8 +40,8 @@ export async function POST(req: Request) {
 
   if (hasDb()) {
     try {
-      const db = await getDb();
-      await db.collection('messages').insertOne({ name, email, vibe, message, createdAt: new Date(), read: false });
+      const { error } = await getDb().from('contact_messages').insert({ name, email, vibe, message });
+      if (error) throw error;
       stored = true;
     } catch (err) {
       console.error('Could not save contact message', err);

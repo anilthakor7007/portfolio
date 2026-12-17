@@ -1,11 +1,10 @@
 'use server';
 
-import { ObjectId } from 'mongodb';
 import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { endSession, isAdmin, passwordOk, startSession } from '@/lib/auth';
 import { mergeContent } from '@/lib/content';
-import { getDb, hasDb } from '@/lib/db';
+import { getDb, hasDb } from '@/lib/supabase';
 import { CONTENT_TAG, saveContent } from '@/lib/getContent';
 
 const tries = new Map<string, { n: number; at: number }>();
@@ -31,7 +30,7 @@ export async function logout(): Promise<void> {
 
 export async function save(json: string): Promise<{ ok: boolean; error?: string }> {
   if (!(await isAdmin())) return { ok: false, error: 'Your session ended. Sign in again.' };
-  if (!hasDb()) return { ok: false, error: 'MONGODB_URI is not set, so changes cannot be saved yet.' };
+  if (!hasDb()) return { ok: false, error: 'Supabase is not set up yet (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY), so changes cannot be saved.' };
   try {
     const data = mergeContent(JSON.parse(json));
     await saveContent(data);
@@ -46,14 +45,12 @@ export async function save(json: string): Promise<{ ok: boolean; error?: string 
 
 export async function setRead(id: string, read: boolean): Promise<void> {
   if (!(await isAdmin()) || !hasDb()) return;
-  const db = await getDb();
-  await db.collection('messages').updateOne({ _id: new ObjectId(id) }, { $set: { read } });
+  await getDb().from('contact_messages').update({ read }).eq('id', id);
   revalidatePath('/admin');
 }
 
 export async function removeMessage(id: string): Promise<void> {
   if (!(await isAdmin()) || !hasDb()) return;
-  const db = await getDb();
-  await db.collection('messages').deleteOne({ _id: new ObjectId(id) });
+  await getDb().from('contact_messages').delete().eq('id', id);
   revalidatePath('/admin');
 }

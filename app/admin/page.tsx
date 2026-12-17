@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { adminConfigured, isAdmin } from '@/lib/auth';
-import { getDb, hasDb } from '@/lib/db';
+import { getDb, hasDb } from '@/lib/supabase';
 import { getContentFresh } from '@/lib/getContent';
 import { logout } from './actions';
 import Editor from './Editor';
@@ -28,15 +28,19 @@ export default async function AdminPage() {
   let messages: Msg[] = [];
   if (hasDb()) {
     try {
-      const db = await getDb();
-      const docs = await db.collection('messages').find().sort({ createdAt: -1 }).limit(200).toArray();
-      messages = docs.map((d) => ({
-        id: String(d._id),
+      const { data: docs, error } = await getDb()
+        .from('contact_messages')
+        .select('id, name, email, vibe, message, read, created_at')
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (error) throw error;
+      messages = (docs ?? []).map((d) => ({
+        id: String(d.id),
         name: String(d.name ?? ''),
         email: String(d.email ?? ''),
         vibe: String(d.vibe ?? ''),
         message: String(d.message ?? ''),
-        at: d.createdAt instanceof Date ? d.createdAt.toISOString() : '',
+        at: d.created_at ? String(d.created_at) : '',
         read: !!d.read,
       }));
     } catch (err) {
@@ -49,7 +53,7 @@ export default async function AdminPage() {
       <header className="adm-top">
         <strong>Site editor</strong>
         <div className="adm-top-r">
-          {!hasDb() && <span className="adm-warn">MongoDB is not connected, so saving is off.</span>}
+          {!hasDb() && <span className="adm-warn">Supabase is not connected, so saving is off.</span>}
           <a href="/" target="_blank" rel="noopener">View site ↗</a>
           <form action={logout}><button className="adm-btn ghost">Sign out</button></form>
         </div>

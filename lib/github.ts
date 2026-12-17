@@ -1,5 +1,7 @@
-// Live GitHub numbers. With GITHUB_TOKEN set we read the contribution calendar (GraphQL);
-// without it we can only show public repos and followers.
+// Live GitHub numbers. With GITHUB_TOKEN set we read the contribution calendar (GraphQL).
+// Without a token we read public repos and followers from the REST API, and try the
+// public contribution calendar page for the graph. If GitHub can't be reached at all,
+// the site shows a small card with a link to the profile instead.
 
 export interface GithubStats {
   username: string;
@@ -37,14 +39,52 @@ export async function getGithubStats(username: string): Promise<GithubStats> {
         return { username, repos: u.repositories.totalCount, followers: u.followers.totalCount, total: cal.totalContributions, activeDays: active, longestStreak: best, days, live: true };
       }
     }
-    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-site' },
-      next: { revalidate: REVALIDATE },
-    });
-    if (!res.ok) return empty;
-    const u = await res.json();
-    return { ...empty, repos: u.public_repos ?? null, followers: u.followers ?? null, live: true };
+    const [res, cal] = await Promise.all([
+      fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-site' },
+        next: { revalidate: REVALIDATE },
+      }).catch(() => null),
+      publicCalendar(username),
+    ]);
+    const u = res?.ok ? await res.json().catch(() => null) : null;
+    if (!u && !cal) return empty;
+    return {
+      ...empty,
+      repos: u?.public_repos ?? null,
+      followers: u?.followers ?? null,
+      ...(cal ?? {}),
+      live: true,
+    };
   } catch {
     return empty;
+  }
+}
+
+// The public calendar page that github.com shows on every profile. It gives a
+// level (0 to 4) per day, which is enough to draw the graph without a token.
+async function publicCalendar(username: string): Promise<Pick<GithubStats, 'total' | 'activeDays' | 'longestStreak' | 'days'> | null> {
+  try {
+    const res = await fetch(`https://github.com/users/${encodeURIComponent(username)}/contributions`, {
+      headers: { 'User-Agent': 'portfolio-site', Accept: 'text/html' },
+      next: { revalidate: REVALIDATE },
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const cells: { date: string; level: number }[] = [];
+    for (const tag of html.match(/<td[^>]*ContributionCalendar-day[^>]*>/g) ?? []) {
+      const date = tag.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+      const level = tag.match(/data-level="([0-4])"/)?.[1];
+      if (date && level) cells.push({ date, level: Number(level) });
+    }
+    if (cells.length < 300) return null;
+    cells.sort((a, b) => a.date.localeCompare(b.date));
+    const days = cells.map((c) => c.level);
+    let active = 0, run = 0, best = 0;
+    for (const n of days) { if (n > 0) { active++; run++; best = Math.max(best, run); } else run = 0; }
+    const totalText = html.replace(/\s+/g, ' ').match(/([\d,]+) contributions? in the last year/)?.[1];
+    const total = totalText ? Number(totalText.replace(/,/g, '')) : null;
+    return { total, activeDays: active, longestStreak: best, days };
+  } catch {
+    return null;
   }
 }

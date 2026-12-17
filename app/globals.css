@@ -129,6 +129,8 @@ img { max-width: 100%; display: block; }
 .gh-grid i, .gh-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 .gh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--tx3); }
 .gh-legend { display: inline-flex; align-items: center; gap: 4px; }
+.gh-off { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.gh-off p { margin: 0; color: var(--tx2); line-height: 1.6; max-width: 520px; }
 
 /* cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
@@ -152,11 +154,6 @@ img { max-width: 100%; display: block; }
 .music-photo { flex: 1 1 min(320px, 100%); min-width: 0; aspect-ratio: 1/1; border-radius: 24px; background: var(--s1); overflow: hidden; position: relative; }
 .music-photo img { width: 100%; height: 100%; object-fit: cover; }
 .music-text { flex: 999 1 min(420px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.bars { display: flex; align-items: flex-end; height: 40px; color: var(--ac); }
-.bars span { display: inline-block; width: 5px; margin-right: 4px; border-radius: 2px; background: currentColor; height: 24px; animation: bar .8s ease-in-out infinite alternate; }
-.bars span:nth-child(2) { animation-delay: .2s } .bars span:nth-child(3) { animation-delay: .4s } .bars span:nth-child(4) { animation-delay: .1s } .bars span:nth-child(5) { animation-delay: .3s }
-.bars.off span { animation: none; height: 10px; }
-@keyframes bar { from { height: 8px } to { height: 40px } }
 
 /* reels */
 .reels-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
@@ -269,6 +266,6 @@ textarea.inp { resize: vertical; min-height: 110px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wfill, .progress { display: none; }
-  .tilt, .aira-glow::before, .bars span { animation: none !important; }
+  .tilt, .aira-glow::before { animation: none !important; }
   body, body * { transition-duration: 0s; }
 }

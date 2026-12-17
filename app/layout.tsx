@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google';
 import { getContent } from '@/lib/getContent';
+import { siteUrl } from '@/lib/site';
 import './globals.css';
 
 const serif = Fraunces({ subsets: ['latin'], weight: ['600', '700'], variable: '--f-serif', display: 'swap' });
@@ -9,10 +10,26 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--f-mono', display:
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getContent();
+  const images = c.meta.image ? [{ url: c.meta.image, alt: c.meta.imageAlt }] : undefined;
   return {
+    metadataBase: new URL(siteUrl()),
     title: c.meta.title,
     description: c.meta.description,
-    openGraph: { title: c.meta.title, description: c.meta.description, type: 'website' },
+    keywords: c.meta.keywords.split(',').map((k) => k.trim()).filter(Boolean),
+    authors: [{ name: c.hero.name }],
+    creator: c.hero.name,
+    alternates: { canonical: '/' },
+    openGraph: {
+      title: c.meta.title,
+      description: c.meta.description,
+      type: 'profile',
+      url: '/',
+      siteName: c.hero.name,
+      locale: 'en_IN',
+      ...(images && { images }),
+    },
+    twitter: { card: 'summary_large_image', title: c.meta.title, description: c.meta.description, ...(images && { images }) },
+    robots: { index: true, follow: true },
   };
 }
 

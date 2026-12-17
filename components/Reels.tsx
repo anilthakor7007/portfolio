@@ -10,7 +10,7 @@ declare global {
 
 // Instagram's official embed: a blockquote that embed.js turns into the player.
 // If the script is blocked, the blockquote stays a plain link to the reel.
-export default function Reels({ items }: { items: Reel[] }) {
+export default function Reels({ items, watchLabel }: { items: Reel[]; watchLabel: string }) {
   useEffect(() => {
     if (!items.length) return;
     if (window.instgrm) { window.instgrm.Embeds.process(); return; }
@@ -30,7 +30,7 @@ export default function Reels({ items }: { items: Reel[] }) {
             <blockquote className="instagram-media" data-instgrm-permalink={r.url} data-instgrm-version="14" style={{ background: 'transparent', border: 0, margin: 0, padding: 0 }}>
               <a className="fallback-link" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.caption}, opens on Instagram`}>
                 <b><Icon name="play" size={20} /></b>
-                Watch on Instagram
+                {watchLabel}
               </a>
             </blockquote>
           </div>

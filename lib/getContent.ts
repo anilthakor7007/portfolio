@@ -17,7 +17,11 @@ async function load(): Promise<SiteContent> {
 }
 
 // Cached until the admin saves (the save calls revalidateTag).
-export const getContent = unstable_cache(load, ['site-content'], { tags: [CONTENT_TAG] });
+const cached = unstable_cache(load, ['site-content-v2'], { tags: [CONTENT_TAG] });
+
+// Merge again after the cache, so a copy cached before a new field was added
+// still gets that field's default.
+export const getContent = async (): Promise<SiteContent> => mergeContent(await cached());
 
 // Admin always reads fresh.
 export const getContentFresh = load;

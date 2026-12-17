@@ -152,12 +152,13 @@ export default function Site({ content: c, github }: { content: SiteContent; git
     return github.days.map(lv);
   }, [github.days]);
   const lvBg = (k: number) => (k === 0 ? 'var(--hm0)' : rgba(accent, [0, 0.3, 0.5, 0.75, 1][k]));
+  const L = c.github;
   const ghStats = [
-    github.total !== null && { v: github.total.toLocaleString('en-IN'), l: 'Contributions this year' },
-    github.activeDays !== null && { v: String(github.activeDays), l: 'Active days' },
-    github.longestStreak !== null && { v: `${github.longestStreak} days`, l: 'Longest streak' },
-    github.repos !== null && { v: String(github.repos), l: 'Public repos' },
-    github.total === null && github.followers !== null && { v: String(github.followers), l: 'Followers' },
+    github.total !== null && { v: github.total.toLocaleString('en-IN'), l: L.statContributions },
+    github.activeDays !== null && { v: String(github.activeDays), l: L.statActiveDays },
+    github.longestStreak !== null && { v: L.streakValue.replace('{n}', String(github.longestStreak)), l: L.statStreak },
+    github.repos !== null && { v: String(github.repos), l: L.statRepos },
+    github.total === null && github.followers !== null && { v: String(github.followers), l: L.statFollowers },
   ].filter(Boolean) as { v: string; l: string }[];
 
   const n = (i: number) => String(i).padStart(2, '0');
@@ -175,7 +176,7 @@ export default function Site({ content: c, github }: { content: SiteContent; git
           </nav>
           <div className="hdr-tools">
             <button className="ibtn menu-btn" onClick={() => setMenuOpen(true)} aria-label="Open the section menu" aria-expanded={menuOpen}><Icon name="menu" size={20} /></button>
-            <button className="ibtn hide-phone" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'}>
+            <button className="ibtn hide-phone" onClick={toggleTheme} aria-label={theme === 'dark' ? c.ui.lightMode : c.ui.darkMode} title={theme === 'dark' ? c.ui.lightMode : c.ui.darkMode}>
               <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
             </button>
             {tracks.length > 0 && (
@@ -191,7 +192,7 @@ export default function Site({ content: c, github }: { content: SiteContent; git
             </button>
             {paletteOpen && (
               <div className="popover" role="menu" aria-label="Site colour">
-                <div className="popover-title">PICK A MOOD</div>
+                <div className="popover-title">{c.ui.moodTitle}</div>
                 {c.moods.map((m) => (
                   <button key={m.hex} className="mood" role="menuitemradio" aria-checked={m.hex === base} onClick={() => pickMood(m.hex)}>
                     <i style={{ background: m.hex }} />{m.name}
@@ -213,11 +214,11 @@ export default function Site({ content: c, github }: { content: SiteContent; git
                 <div className="fact glass" key={f.label}><div className="fact-l">{f.label}</div><div className="fact-v">{f.value}</div></div>
               ))}
             </div>
-            <div className="row">
-              <a href="#contact" className="btn btn-ac"><Icon name="mail" />{c.hero.hireLabel}</a>
-              <button className="btn btn-ghost" onClick={() => setChatOpen(true)}><Icon name="chat" />{c.hero.askLabel}</button>
-              {c.hero.resumeUrl && <a className="btn btn-ghost" href={c.hero.resumeUrl} target="_blank" rel="noopener"><Icon name="file" />{c.hero.resumeLabel}</a>}
-            </div>
+            {c.hero.resumeUrl && (
+              <div className="row">
+                <a className="btn btn-ac" href={c.hero.resumeUrl} target="_blank" rel="noopener"><Icon name="file" />{c.hero.resumeLabel}</a>
+              </div>
+            )}
           </div>
         </section>
 
@@ -255,12 +256,18 @@ export default function Site({ content: c, github }: { content: SiteContent; git
               <span><Icon name="down" /></span>
             </button>
           )}
-          {github.live && (
+          {c.github.username && (
             <div className="gh glass">
               <div className="gh-head">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="github" size={22} /><strong className="serif" style={{ fontSize: 20 }}>{c.github.title}</strong></div>
                 <a href={`https://github.com/${github.username}`} target="_blank" rel="noopener" style={{ color: 'var(--ac)', fontWeight: 600, fontSize: 14 }}>@{github.username} ↗</a>
               </div>
+              {!github.live && (
+                <div className="gh-off">
+                  <p>{c.github.offlineText}</p>
+                  <a className="btn btn-ghost" href={`https://github.com/${github.username}`} target="_blank" rel="noopener"><Icon name="github" />{c.github.buttonLabel}</a>
+                </div>
+              )}
               {ghStats.length > 0 && (
                 <div className="gh-stats">{ghStats.map((s) => <div className="gh-stat" key={s.l}><b>{s.v}</b><span>{s.l}</span></div>)}</div>
               )}
@@ -271,10 +278,12 @@ export default function Site({ content: c, github }: { content: SiteContent; git
                   </div>
                 </div>
               )}
-              <div className="gh-foot">
-                <span>{c.github.note}</span>
-                {gh.length > 0 && <span className="gh-legend">Less{[0, 1, 2, 3, 4].map((k) => <i key={k} style={{ background: lvBg(k) }} />)}More</span>}
-              </div>
+              {github.live && (
+                <div className="gh-foot">
+                  <span>{c.github.note}</span>
+                  {gh.length > 0 && <span className="gh-legend">{c.github.lessLabel}{[0, 1, 2, 3, 4].map((k) => <i key={k} style={{ background: lvBg(k) }} />)}{c.github.moreLabel}</span>}
+                </div>
+              )}
             </div>
           )}
         </section>
@@ -335,11 +344,11 @@ export default function Site({ content: c, github }: { content: SiteContent; git
             <Kicker n="07" label={c.music.kicker} />
             <h2 className="h2">{c.music.title}</h2>
             <p className="body">{c.music.text}</p>
-            <div className={`bars${playing ? '' : ' off'}`} aria-hidden="true"><span /><span /><span /><span /><span /></div>
-            <div className="row">
-              {tracks.length > 0 && <button className="btn btn-ac" onClick={toggleMusic}><Icon name={playing ? 'pause' : 'play'} />{playing ? cur?.title : 'Play a track'}</button>}
-              {c.music.url && <a className="btn btn-ghost ac" href={c.music.url} target="_blank" rel="noopener"><Icon name="instagram" />{c.music.linkLabel}</a>}
-            </div>
+            {c.music.url && (
+              <div className="row">
+                <a className="btn btn-ac" href={c.music.url} target="_blank" rel="noopener"><Icon name="instagram" />{c.music.linkLabel}</a>
+              </div>
+            )}
           </div>
         </section>
 
@@ -352,7 +361,7 @@ export default function Site({ content: c, github }: { content: SiteContent; git
               </div>
               {c.reels.url && <a href={c.reels.url} target="_blank" rel="noopener">{c.reels.seeAllLabel}</a>}
             </div>
-            <Reels items={c.reels.items} />
+            <Reels items={c.reels.items} watchLabel={c.reels.watchLabel} />
           </section>
         )}
 
@@ -362,8 +371,9 @@ export default function Site({ content: c, github }: { content: SiteContent; git
           <p className="body">{c.contact.text}</p>
           <div className="row">
             {c.contact.email && <a className="btn btn-ac" href={`mailto:${c.contact.email}`}><Icon name="mail" />{c.contact.email}</a>}
-            {c.contact.linkedin && <a className="btn btn-ghost" href={c.contact.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a>}
-            {c.contact.github && <a className="btn btn-ghost" href={c.contact.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>}
+            {c.contact.linkedin && <a className="btn btn-ghost" href={c.contact.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />{c.contact.linkedinLabel}</a>}
+            {c.contact.github && <a className="btn btn-ghost" href={c.contact.github} target="_blank" rel="noopener"><Icon name="github" />{c.contact.githubLabel}</a>}
+            {c.contact.instagram && <a className="btn btn-ghost" href={c.contact.instagram} target="_blank" rel="noopener"><Icon name="instagram" />{c.contact.instagramLabel}</a>}
           </div>
           <ContactForm f={c.contact.form} />
         </section>
@@ -376,23 +386,23 @@ export default function Site({ content: c, github }: { content: SiteContent; git
           <div className="dim" onClick={() => setProj(null)} aria-hidden="true" />
           <div className="sheet" role="dialog" aria-modal="true" aria-label={proj.p.title}>
             <div className="sheet-top">
-              <span className="mono" style={{ fontSize: 13, color: 'var(--ac)' }}>PROJECT {n(proj.i + 1)}</span>
+              <span className="mono" style={{ fontSize: 13, color: 'var(--ac)' }}>{c.ui.projectLabel} {n(proj.i + 1)}</span>
               <button className="ibtn" onClick={() => setProj(null)} aria-label="Close"><Icon name="close" /></button>
             </div>
             <h3>{proj.p.title}</h3>
             {proj.p.image && <img src={proj.p.image} alt={`${proj.p.title} screenshot`} />}
-            <div className="lab">ABOUT THIS PROJECT</div>
+            <div className="lab">{c.ui.aboutLabel}</div>
             <p>{proj.p.about || proj.p.desc}</p>
             <hr />
-            <div className="lab mute">BUILT WITH</div>
+            <div className="lab mute">{c.ui.builtWithLabel}</div>
             <div className="row" style={{ gap: 8, marginBottom: 22 }}>{proj.p.stack.split('·').map((s) => s.trim()).filter(Boolean).map((s) => <span className="chip g" key={s}>{s}</span>)}</div>
             <div className="row">
               {proj.p.url && (
                 <a className="btn btn-ac" href={proj.p.url} target={proj.p.url.startsWith('#') ? undefined : '_blank'} rel="noopener" onClick={() => proj.p.url.startsWith('#') && setProj(null)}>
-                  {proj.p.url.startsWith('#') ? "You're looking at it" : 'Open live site'}<Icon name="arrow" />
+                  {proj.p.url.startsWith('#') ? c.ui.thisSiteLabel : c.ui.liveSiteLabel}<Icon name="arrow" />
                 </a>
               )}
-              <button className="btn btn-ghost" onClick={() => { const t = proj.p.title; setProj(null); ask(`Tell me about ${t}`); }}><Icon name="chat" />Ask Aira about it</button>
+              <button className="btn btn-ghost" onClick={() => { const t = proj.p.title; setProj(null); ask(`Tell me about ${t}`); }}><Icon name="chat" />{c.ui.askAboutLabel}</button>
             </div>
           </div>
         </>
@@ -405,7 +415,7 @@ export default function Site({ content: c, github }: { content: SiteContent; git
           <div className="scrim" onClick={() => setMenuOpen(false)} aria-hidden="true" />
           <nav className="phone-menu" aria-label="Sections">
             {links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}><Icon name="arrow" size={16} />{label}</a>)}
-            <button onClick={() => { toggleTheme(); setMenuOpen(false); }}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+            <button onClick={() => { toggleTheme(); setMenuOpen(false); }}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? c.ui.lightMode : c.ui.darkMode}</button>
             <button className="ask" onClick={() => { setMenuOpen(false); setChatOpen(true); }}><Icon name="chat" size={16} />{c.hero.askLabel}</button>
           </nav>
         </>

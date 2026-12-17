@@ -22,13 +22,13 @@ const TABS: { key: keyof SiteContent; label: string }[] = [
   { key: 'moods', label: 'Colours' },
   { key: 'nav', label: 'Menu' },
   { key: 'footer', label: 'Footer' },
+  { key: 'ui', label: 'Buttons and labels' },
   { key: 'meta', label: 'SEO' },
 ];
 
 const LONG = new Set(['intro', 'text', 'about', 'desc', 'a', 'successText', 'description', 'greeting', 'fallback', 'placeholder']);
 const IMAGE = new Set(['image', 'photo']);
 const HINTS: Record<string, string> = {
-  keywords: 'Comma separated words that make Aira pick this answer.',
   stack: 'Separate with " · ".',
   url: 'Leave empty for no link. "#top" links to this site.',
   moreLabel: '{n} becomes the number of hidden projects.',
@@ -38,6 +38,10 @@ const HINTS: Record<string, string> = {
   icon: 'One of: chat, mic, code, layers, briefcase, sparkle.',
   src: 'Path to an mp3 in /public/audio, or a full https link.',
   resumeUrl: 'Path to the PDF in /public, or a full https link.',
+  keywords: 'Comma separated words. For Aira answers they pick the answer; for SEO they describe the site.',
+  image: 'Optional picture. Leave empty for none; in SEO, empty uses the generated share image.',
+  streakValue: '{n} becomes the number of days.',
+  offlineText: 'Shown when GitHub numbers cannot be loaded.',
 };
 
 const human = (k: string) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase());

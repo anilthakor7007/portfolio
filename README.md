@@ -39,7 +39,7 @@ Open http://localhost:3000 and http://localhost:3000/admin.
 
 1. Set the project's Framework Preset to **Next.js** (it was Vite before).
 2. Add the environment variables above under Settings → Environment Variables.
-3. In Supabase, open the SQL editor and run `supabase/migrations/20261217000000_portfolio.sql` once. It creates the `site_content` and `contact_messages` tables (Row Level Security on) and the `portfolio` photo bucket.
+3. In the Supabase project **portfolio**, open the SQL editor and run `supabase/migrations/20261217000000_portfolio.sql` once. It creates the `site_content` and `contact_messages` tables (Row Level Security on) and the `portfolio` photo bucket.
 4. Deploy. Then open `/admin`, sign in and press **Save changes** once to store the default content in the database.
 
 ## Where things live

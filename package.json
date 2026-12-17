@@ -1,48 +1,28 @@
 {
-  "name": "portfolio",
+  "name": "anil-portfolio",
+  "version": "2.0.0",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "proxy": "http://localhost:5000",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview",
-    "start": "node Server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@botpress/webchat": "^2.6.2",
-    "@splinetool/react-spline": "^4.0.0",
-    "@splinetool/runtime": "^1.10.16",
-    "@tailwindcss/vite": "^4.1.11",
-    "bootstrap": "^5.3.3",
-    "bootstrap-icons": "^1.11.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "framer-motion": "^12.20.1",
-    "googleapis": "^149.0.0",
-    "nodemailer": "^6.9.13",
-    "ogl": "^1.0.11",
-    "pnpm": "^10.11.0",
-    "react": "^18.2.0",
-    "react-bootstrap": "^2.10.2",
-    "react-bootstrap-icons": "^1.11.4",
-    "react-dom": "^18.2.0",
-    "react-hot-toast": "^2.5.2",
-    "react-multi-carousel": "^2.8.5",
-    "tailwindcss": "^4.1.11",
-    "three": "^0.178.0"
+    "mongodb": "^7.0.0",
+    "next": "^16.5.3",
+    "nodemailer": "^10.6.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@types/react": "^18.2.66",
-    "@types/react-dom": "^18.2.22",
-    "@vitejs/plugin-react": "^4.2.1",
-    "eslint": "^8.57.0",
-    "eslint-plugin-react": "^7.34.1",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.6",
-    "vite": "^5.2.0"
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }

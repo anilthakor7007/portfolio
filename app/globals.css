@@ -269,3 +269,9 @@ textarea.inp { resize: vertical; min-height: 110px; line-height: 1.5; }
   .tilt, .aira-glow::before { animation: none !important; }
   body, body * { transition-duration: 0s; }
 }
+
+/* hidden owner sign-in */
+.sl-wrap { position: fixed; inset: 0; z-index: 200; background: rgba(10,8,12,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.sl-box { display: flex; flex-wrap: wrap; gap: 10px; width: min(360px, 100%); padding: 16px; border-radius: 18px; }
+.sl-box input { flex: 1; min-width: 0; height: 44px; border-radius: 12px; border: 1px solid var(--ln3); background: var(--s1); color: var(--tx); padding: 0 14px; font: inherit; }
+.sl-err { width: 100%; margin: 0; font-size: 13px; color: #ef7b8b; }

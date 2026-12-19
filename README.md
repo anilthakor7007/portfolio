@@ -5,7 +5,7 @@ Next.js site with its own small CMS. Every section, paragraph, project, reel, Ai
 ## What's inside
 
 - **Site** (`/`): intro, Sangeet Easy, projects with detail sheets, live GitHub stats, AI lab, experience, toolkit, music player, Instagram reels (official embed), contact form, Aira chat, light and dark mode, five colour moods.
-- **Admin** (`/admin`): password sign-in, a tab per section, add/remove/reorder lists, image upload, and the contact message inbox.
+- **Admin** (`/admin`): hidden. Anyone who isn't signed in gets the normal 404 page. To sign in, tap the footer's copyright line ("© 2027 …") 5 times quickly, enter the admin password, and you land on `/admin`. Then: a tab per section, add/remove/reorder lists, image upload, and the contact message inbox.
 - **Contact form** (`/api/contact`): saves each message in Supabase and emails it to you through Gmail. Has a hidden spam trap and a simple rate limit.
 - **Uploads** (`/api/upload`): admin only, stored in a public Supabase Storage bucket.
 
@@ -19,7 +19,7 @@ cp .env.example .env.local   # fill in the values below
 npm run dev
 ```
 
-Open http://localhost:3000 and http://localhost:3000/admin.
+Open http://localhost:3000. To reach the admin, tap the footer's copyright line 5 times quickly and enter `ADMIN_PASSWORD`.
 
 ## Environment variables
 
@@ -40,7 +40,7 @@ Open http://localhost:3000 and http://localhost:3000/admin.
 1. Set the project's Framework Preset to **Next.js** (it was Vite before).
 2. Add the environment variables above under Settings → Environment Variables.
 3. In the Supabase project **portfolio**, open the SQL editor and run `supabase/migrations/20261217000000_portfolio.sql` once. It creates the `site_content` and `contact_messages` tables (Row Level Security on) and the `portfolio` photo bucket.
-4. Deploy. Then open `/admin`, sign in and press **Save changes** once to store the default content in the database.
+4. Deploy. Then tap the footer's copyright line 5 times, sign in and press **Save changes** once to store the default content in the database.
 
 ## Where things live
 
@@ -49,5 +49,6 @@ Open http://localhost:3000 and http://localhost:3000/admin.
 - `components/Site.tsx`: the whole public page
 - `lib/supabase.ts`: server-only Supabase client
 - `supabase/migrations/`: the SQL for the tables and photo bucket
-- `app/admin/*`: the editor, sign-in and message inbox
+- `app/admin/*`: the editor and message inbox (404 unless signed in)
+- `components/SecretLogin.tsx`: the hidden sign-in box opened from the footer
 - `app/globals.css`: the Studio Session design (theme tokens, glass, layout)

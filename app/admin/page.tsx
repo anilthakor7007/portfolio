@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { adminConfigured, isAdmin } from '@/lib/auth';
 import { getDb, hasDb } from '@/lib/supabase';
 import { getContentFresh } from '@/lib/getContent';
 import { logout } from './actions';
 import Editor from './Editor';
-import Login from './Login';
 import Messages, { type Msg } from './Messages';
 import './admin.css';
 
@@ -12,17 +12,9 @@ export const metadata: Metadata = { title: 'Admin', robots: { index: false, foll
 export const dynamic = 'force-dynamic';
 
 export default async function AdminPage() {
-  if (!adminConfigured()) {
-    return (
-      <main className="adm adm-center">
-        <div className="adm-box">
-          <h1>Admin is not set up yet</h1>
-          <p>Add <code>ADMIN_PASSWORD</code> and <code>ADMIN_SECRET</code> to the environment variables (see the README), then redeploy.</p>
-        </div>
-      </main>
-    );
-  }
-  if (!(await isAdmin())) return <Login />;
+  // Anyone who isn't signed in gets the site's normal 404, so the page looks like it doesn't exist.
+  // The way in is the hidden sign-in on the public site (see components/SecretLogin.tsx).
+  if (!adminConfigured() || !(await isAdmin())) notFound();
 
   const content = await getContentFresh();
   let messages: Msg[] = [];

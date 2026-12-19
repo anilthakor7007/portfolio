@@ -5,6 +5,7 @@ import type { SiteContent, Project } from '@/lib/content';
 import type { GithubStats } from '@/lib/github';
 import { Icon } from './icons';
 import Reels from './Reels';
+import SecretLogin from './SecretLogin';
 
 type Theme = 'dark' | 'light';
 type Msg = { who: 'ai' | 'me'; text: string };
@@ -38,6 +39,13 @@ export default function Site({ content: c, github }: { content: SiteContent; git
   const [base, setBase] = useState(c.moods[0]?.hex ?? '#f2a65a');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [secret, setSecret] = useState(false);
+  const taps = useRef<number[]>([]);
+  const footerTap = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((t) => now - t < 2500), now];
+    if (taps.current.length >= 5) { taps.current = []; setSecret(true); }
+  };
   const [wave, setWave] = useState<{ c: string; n: number } | null>(null);
   const [allProj, setAllProj] = useState(false);
   const [proj, setProj] = useState<{ p: Project; i: number } | null>(null);
@@ -378,7 +386,8 @@ export default function Site({ content: c, github }: { content: SiteContent; git
           <ContactForm f={c.contact.form} />
         </section>
 
-        <footer className="footer"><span>{c.footer.left}</span><span>{c.footer.right}</span></footer>
+        <footer className="footer"><span onClick={footerTap}>{c.footer.left}</span><span>{c.footer.right}</span></footer>
+        {secret && <SecretLogin onClose={() => setSecret(false)} />}
       </div>
 
       {proj && (

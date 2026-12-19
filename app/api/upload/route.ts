@@ -16,7 +16,7 @@ const EXT: Record<string, string> = {
 
 // Admin-only image upload to Supabase Storage (public "portfolio" bucket).
 export async function POST(req: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
+  if (!(await isAdmin())) return new NextResponse(null, { status: 404 });
   if (!hasDb()) return NextResponse.json({ error: 'Supabase is not set up yet (see README).' }, { status: 500 });
 
   const form = await req.formData();

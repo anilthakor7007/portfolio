@@ -171,7 +171,7 @@ export default function Site({ content: c, github }: { content: SiteContent; git
       <div className="progress" aria-hidden="true" />
       <div className={`stack${wave ? ' tilt' : ''}`} key={wave ? `w${wave.n}` : 'still'}>
         <header className="hdr">
-          <a href="#top" className="logo" aria-label={c.meta.brand}><LogoMark size={38} /></a>
+          <a href="#top" className="logo" aria-label={c.meta.brand}><LogoMark size={34} /></a>
           <nav className="nav" aria-label="Sections">
             {links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>

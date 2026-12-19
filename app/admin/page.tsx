@@ -16,9 +16,10 @@ export default async function AdminPage() {
   // The way in is the hidden sign-in on the public site (see components/SecretLogin.tsx).
   if (!adminConfigured() || !(await isAdmin())) notFound();
 
-  const content = await getContentFresh();
-  let messages: Msg[] = [];
-  if (hasDb()) {
+  // Load the content and the messages at the same time, not one after the other:
+  // each Supabase round trip is slow when the server is far from the database.
+  const loadMessages = async (): Promise<Msg[]> => {
+    if (!hasDb()) return [];
     try {
       const { data: docs, error } = await getDb()
         .from('contact_messages')
@@ -26,7 +27,7 @@ export default async function AdminPage() {
         .order('created_at', { ascending: false })
         .limit(200);
       if (error) throw error;
-      messages = (docs ?? []).map((d) => ({
+      return (docs ?? []).map((d) => ({
         id: String(d.id),
         name: String(d.name ?? ''),
         email: String(d.email ?? ''),
@@ -37,8 +38,10 @@ export default async function AdminPage() {
       }));
     } catch (err) {
       console.error(err);
+      return [];
     }
-  }
+  };
+  const [content, messages] = await Promise.all([getContentFresh(), loadMessages()]);
 
   return (
     <main className="adm">

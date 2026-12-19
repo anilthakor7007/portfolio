@@ -126,6 +126,12 @@ export default function Site({ content: c, github }: { content: SiteContent; git
     if (audio.current) audio.current.src = '';
     playTrack(n);
   };
+  const prevTrack = () => {
+    const n = (track - 1 + tracks.length) % tracks.length;
+    setTrack(n);
+    if (audio.current) audio.current.src = '';
+    playTrack(n);
+  };
   const cur = tracks[track];
 
   // aira
@@ -457,11 +463,17 @@ export default function Site({ content: c, github }: { content: SiteContent; git
           <div className="dock" role="region" aria-label="Music and Aira">
             <button className="play" onClick={toggleMusic} aria-label="Pause background music"><Icon name="pause" /></button>
             <div className="info"><div>{cur.title}</div><small>{cur.sub}</small></div>
+            {tracks.length > 1 && <button className="next" onClick={prevTrack} aria-label="Previous track"><Icon name="prev" size={20} /></button>}
             {tracks.length > 1 && <button className="next" onClick={nextTrack} aria-label="Next track"><Icon name="next" size={20} /></button>}
             <span className="sep" aria-hidden="true" />
             <button className="aira-glow" onClick={() => setChatOpen(true)}><Icon name="sparkle" size={20} />{c.aira.name}</button>
           </div>
-          <button className="playing-pill" onClick={toggleMusic} aria-label="Pause background music"><b><Icon name="pause" size={16} /></b>{cur.title}</button>
+          <div className="playing-pill" role="region" aria-label="Music player">
+            {tracks.length > 1 && <button className="pp-skip" onClick={prevTrack} aria-label="Previous track"><Icon name="prev" size={16} /></button>}
+            <button className="pp-play" onClick={toggleMusic} aria-label="Pause background music"><Icon name="pause" size={16} /></button>
+            {tracks.length > 1 && <button className="pp-skip" onClick={nextTrack} aria-label="Next track"><Icon name="next" size={16} /></button>}
+            <span className="pp-title">{cur.title}</span>
+          </div>
         </>
       )}
       {!chatOpen && <button className="fab aira-glow" onClick={() => setChatOpen(true)}><Icon name="sparkle" size={20} />{c.hero.askLabel}</button>}

@@ -7,6 +7,8 @@ import { mergeContent } from '@/lib/content';
 import { getDb, hasDb } from '@/lib/supabase';
 import { CONTENT_TAG, saveContent } from '@/lib/getContent';
 
+const LOGIN_OK = 'ok';
+
 const tries = new Map<string, { n: number; at: number }>();
 
 export async function login(_prev: string | null, form: FormData): Promise<string | null> {
@@ -20,7 +22,10 @@ export async function login(_prev: string | null, form: FormData): Promise<strin
   }
   tries.delete('admin');
   await startSession();
-  redirect('/admin');
+  // No redirect here: a redirect renders /admin inside this same request, before the
+  // browser has the new cookie, so the page 404'd and the sign-in box kept spinning.
+  // The box does a full page load to /admin instead, which sends the cookie.
+  return LOGIN_OK;
 }
 
 export async function logout(): Promise<void> {

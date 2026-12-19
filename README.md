@@ -1,31 +1,53 @@
-# Animated Portfolio with AI Assistant – Aira
+# Anil Thakor · portfolio
 
-Welcome to my interactive portfolio website, built using **React**, **React Bootstrap**, **HTML**, **CSS**, and **JavaScript**. This project is not just a showcase of my full-stack development skills—it's powered by a built AI assistant named **Aira** that elevates the user experience.
+Next.js site with its own small CMS. Every section, paragraph, project, reel, Aira answer and contact form line is edited at `/admin` and saved in Supabase.
 
+## What's inside
 
-## 🚀 Live Demo
+- **Site** (`/`): intro, Sangeet Easy, projects with detail sheets, live GitHub stats, AI lab, experience, toolkit, music player, Instagram reels (official embed), contact form, Aira chat, light and dark mode, five colour moods.
+- **Admin** (`/admin`): password sign-in, a tab per section, add/remove/reorder lists, image upload, and the contact message inbox.
+- **Contact form** (`/api/contact`): saves each message in Supabase and emails it to you through Gmail. Has a hidden spam trap and a simple rate limit.
+- **Uploads** (`/api/upload`): admin only, stored in a public Supabase Storage bucket.
 
-[🔗 Visit the Live Site](https://portfolio-delta-virid-14.vercel.app/)
+Without a database the site still runs and shows the built-in default content from `lib/content.ts`.
 
+## Run it locally
 
-## 🧠 Meet Aira – Your Personal AI Guide
+```bash
+npm install
+cp .env.example .env.local   # fill in the values below
+npm run dev
+```
 
-Aira is an AI-powered assistant integrated directly into the portfolio to:
+Open http://localhost:3000 and http://localhost:3000/admin.
 
-* 💬 Answer questions about my professional journey, skills, and projects.
+## Environment variables
 
+| Name | What it's for |
+| --- | --- |
+| `SUPABASE_URL` | Your Supabase project URL (Project Settings → API). Needed to save edits, messages and photos. |
+| `SUPABASE_SERVICE_ROLE_KEY` | The project's service role key (secret, server only). |
+| `SUPABASE_BUCKET` | Optional. Storage bucket for photos, default `portfolio`. |
+| `ADMIN_PASSWORD` | The password for `/admin`. |
+| `ADMIN_SECRET` | A long random string that signs the admin cookie, e.g. `openssl rand -base64 32`. |
+| `EMAIL_USER`, `EMAIL_PASS` | Gmail address and a Gmail **app password** for sending contact form mail. |
+| `CONTACT_TO` | Optional. Where contact mail goes; defaults to `EMAIL_USER`. |
+| `GITHUB_USERNAME` | Shown in `.env.example` for reference; the username itself is edited in the admin (GitHub tab). |
+| `GITHUB_TOKEN` | Optional. A fine-grained token with no extra permissions; unlocks the contribution graph and streaks. Without it only repo count and followers show. |
 
-## 🛠️ Tech Stack
+## Deploy on Vercel
 
-* **Frontend**: React, React Bootstrap, JavaScript, HTML, CSS
-* **AI Assistant**: Botpress Ai agent
-* **Deployment**: Vercel 
+1. Set the project's Framework Preset to **Next.js** (it was Vite before).
+2. Add the environment variables above under Settings → Environment Variables.
+3. In the Supabase project **portfolio**, open the SQL editor and run `supabase/migrations/20261217000000_portfolio.sql` once. It creates the `site_content` and `contact_messages` tables (Row Level Security on) and the `portfolio` photo bucket.
+4. Deploy. Then open `/admin`, sign in and press **Save changes** once to store the default content in the database.
 
-## 📂 Features
+## Where things live
 
-* ⚡ Smooth, modern animations
-* 📱 Fully responsive design
-* 🤖 AI-powered assistant for user interaction
-* 🧩 Modular and scalable component architecture
-* 🧠 Smart assistant that enhances engagement
-
+- `lib/content.ts`: content types and the default content
+- `lib/getContent.ts`: reads and saves the content document (`site_content` table, row `id = 'site'`)
+- `components/Site.tsx`: the whole public page
+- `lib/supabase.ts`: server-only Supabase client
+- `supabase/migrations/`: the SQL for the tables and photo bucket
+- `app/admin/*`: the editor, sign-in and message inbox
+- `app/globals.css`: the Studio Session design (theme tokens, glass, layout)

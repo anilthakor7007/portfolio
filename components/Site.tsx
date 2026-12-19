@@ -133,6 +133,10 @@ export default function Site({ content: c, github }: { content: SiteContent; git
     playTrack(n);
   };
   const cur = tracks[track];
+  // Featured image box shape, picked in the admin. "original" lets the image keep its own shape.
+  const ratio = /^(\d+):(\d+)$/.exec(c.featured.imageRatio || '');
+  const natural = c.featured.imageRatio === 'original' && !!c.featured.image;
+  const shotStyle = natural ? { aspectRatio: 'auto' } : ratio ? { aspectRatio: `${ratio[1]} / ${ratio[2]}` } : undefined;
 
   // aira
   const answer = (q: string): string => {
@@ -244,8 +248,8 @@ export default function Site({ content: c, github }: { content: SiteContent; git
             <div className="row" style={{ gap: 8 }}>{c.featured.chips.map((x) => <span className="chip" key={x}>{x}</span>)}</div>
             {c.featured.url && <a className="btn btn-ac" href={c.featured.url} target="_blank" rel="noopener">{c.featured.linkLabel}<Icon name="arrow" /></a>}
           </div>
-          <div className="shot">
-            {c.featured.image ? <img src={c.featured.image} alt={c.featured.imageAlt} loading="lazy" /> : <Fallback label={c.featured.title} icon="music" />}
+          <div className={`shot${natural ? ' shot-natural' : ''}`} style={shotStyle}>
+            {c.featured.image ? <img src={c.featured.image} alt={c.featured.imageAlt} loading="lazy" style={{ objectFit: c.featured.imageFit === 'contain' ? 'contain' : 'cover' }} /> : <Fallback label={c.featured.title} icon="music" />}
           </div>
         </section>
 

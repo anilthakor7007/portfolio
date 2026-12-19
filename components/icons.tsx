@@ -7,6 +7,7 @@ const paths: Record<string, React.ReactNode> = {
   pause: <><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></>,
   play: <path d="M7 4l13 8-13 8z" fill="currentColor" />,
   next: <><path d="m5 4 10 8-10 8z" /><path d="M19 5v14" /></>,
+  prev: <><path d="m19 20-10-8 10-8z" /><path d="M5 19V5" /></>,
   palette: <><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.56C21.97 6.01 17.46 2 12 2z" /></>,
   chat: <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />,
   sparkle: <path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12zM19 3v4M17 5h4" />,

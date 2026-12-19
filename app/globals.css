@@ -218,8 +218,12 @@ textarea.inp { resize: vertical; min-height: 110px; line-height: 1.5; }
 @keyframes airaspin { to { transform: translate(-50%,-50%) rotate(360deg) } }
 .fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; height: 52px; padding: 0 20px; border-radius: 999px; border: none; color: var(--tx); font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
 .fab svg, .dock .aira-glow svg { color: var(--ac); }
-.playing-pill { position: fixed; left: 20px; bottom: 20px; z-index: 30; height: 52px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 18px 0 8px; border-radius: 999px; border: 1px solid var(--ln2); background: var(--gp); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--tx); cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; animation: dockin .35s cubic-bezier(.22,.8,.3,1); }
-.playing-pill b { width: 36px; height: 36px; border-radius: 50%; background: var(--ac); color: var(--on-ac); display: flex; align-items: center; justify-content: center; flex: none; }
+.playing-pill { position: fixed; left: 20px; bottom: 20px; z-index: 30; height: 52px; max-width: 340px; padding: 0 18px 0 8px; border-radius: 999px; border: 1px solid var(--ln2); background: var(--gp); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--tx); display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 14px; animation: dockin .35s cubic-bezier(.22,.8,.3,1); }
+.playing-pill button { flex: none; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.playing-pill .pp-play { width: 36px; height: 36px; background: var(--ac); color: var(--on-ac); }
+.playing-pill .pp-skip { width: 34px; height: 34px; background: transparent; color: var(--tx); }
+.playing-pill .pp-skip:hover { background: var(--s1); }
+.playing-pill .pp-title { margin-left: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dock { display: none; position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 30; height: 64px; padding: 0 8px; border-radius: 22px; background: var(--gp); border: 1px solid var(--gb); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); align-items: center; gap: 6px; }
 .dock .play { width: 44px; height: 44px; flex: none; border-radius: 50%; border: none; background: var(--ac); color: var(--on-ac); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .dock .info { flex: 1; min-width: 0; padding: 0 4px; }

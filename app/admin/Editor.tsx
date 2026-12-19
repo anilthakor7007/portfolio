@@ -28,6 +28,21 @@ const TABS: { key: keyof SiteContent; label: string }[] = [
 
 const LONG = new Set(['intro', 'text', 'about', 'desc', 'a', 'successText', 'description', 'greeting', 'fallback', 'placeholder']);
 const IMAGE = new Set(['image', 'photo']);
+// Fields picked from a fixed list instead of typed.
+const CHOICES: Record<string, { value: string; label: string }[]> = {
+  imageRatio: [
+    { value: '4:3', label: '4:3 (standard)' },
+    { value: '16:10', label: '16:10 (wide)' },
+    { value: '16:9', label: '16:9 (widescreen)' },
+    { value: '3:2', label: '3:2' },
+    { value: '1:1', label: '1:1 (square)' },
+    { value: 'original', label: "Original (the image's own shape)" },
+  ],
+  imageFit: [
+    { value: 'cover', label: 'Fill the box (edges may be cropped)' },
+    { value: 'contain', label: 'Show the whole image (may leave space)' },
+  ],
+};
 const HINTS: Record<string, string> = {
   stack: 'Separate with " · ".',
   url: 'Leave empty for no link. "#top" links to this site.',
@@ -42,6 +57,8 @@ const HINTS: Record<string, string> = {
   image: 'Optional picture. Leave empty for none; in SEO, empty uses the generated share image.',
   streakValue: '{n} becomes the number of days.',
   offlineText: 'Shown when GitHub numbers cannot be loaded.',
+  imageRatio: 'The shape of the image box. Original never crops.',
+  imageFit: 'Only matters when the image and the box have different shapes.',
 };
 
 const human = (k: string) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase());
@@ -169,6 +186,18 @@ function Field({ path, value, label, update }: { path: Path; value: Json; label:
 
   const str = typeof value === 'string' ? value : '';
   if (IMAGE.has(key)) return <ImageField id={id} label={label} value={str} onChange={(v) => update(path, v)} />;
+  const choices = CHOICES[key];
+  if (choices) {
+    return (
+      <div className="adm-field">
+        <label htmlFor={id}>{label}</label>
+        <select id={id} value={choices.some((c) => c.value === str) ? str : choices[0].value} onChange={(e) => update(path, e.target.value)}>
+          {choices.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+        </select>
+        {hint && <small>{hint}</small>}
+      </div>
+    );
+  }
   const long = LONG.has(key) || str.length > 90;
   return (
     <div className="adm-field">

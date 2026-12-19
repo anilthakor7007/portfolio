@@ -75,7 +75,7 @@ export interface SiteContent {
     resumeLabel: string;
     resumeUrl: string;
   };
-  featured: { kicker: string; title: string; text: string; chips: Chip[]; linkLabel: string; url: string; image: string; imageAlt: string };
+  featured: { kicker: string; title: string; text: string; chips: Chip[]; linkLabel: string; url: string; image: string; imageAlt: string; imageRatio: string; imageFit: string };
   projects: { kicker: string; title: string; visible: number; moreLabel: string; lessLabel: string; items: Project[] };
   github: { title: string; username: string; note: string; offlineText: string; buttonLabel: string; lessLabel: string; moreLabel: string; statContributions: string; statActiveDays: string; statStreak: string; streakValue: string; statRepos: string; statFollowers: string };
   ai: { kicker: string; title: string; cards: AiCard[] };
@@ -169,6 +169,8 @@ export const defaultContent: SiteContent = {
     url: 'https://www.sangeeteasy.com',
     image: '',
     imageAlt: 'Sangeet Easy screenshot',
+    imageRatio: '4:3',
+    imageFit: 'cover',
   },
   projects: {
     kicker: 'PROJECTS',

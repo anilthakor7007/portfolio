@@ -46,9 +46,8 @@ img { max-width: 100%; display: block; }
 
 /* header */
 .hdr { position: sticky; top: 12px; z-index: 20; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 10px 12px 10px 18px; border-radius: 18px; background: var(--gp); border: 1px solid var(--gh); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); }
-.logo { display: flex; align-items: center; line-height: 0; color: var(--tx); }
-.logo svg { display: block; transition: transform .2s; }
-.logo:hover svg { transform: rotate(-6deg) scale(1.05); }
+.logo { font: 700 22px var(--f-serif), Fraunces, Georgia, serif; }
+.logo span { color: var(--ac); }
 .nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
 .nav a { color: var(--tx15); }
 .hdr-tools { display: flex; gap: 8px; align-items: center; position: relative; }

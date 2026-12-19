@@ -5,7 +5,6 @@ import type { SiteContent, Project } from '@/lib/content';
 import type { GithubStats } from '@/lib/github';
 import { Icon } from './icons';
 import Reels from './Reels';
-import LogoMark from './Logo';
 
 type Theme = 'dark' | 'light';
 type Msg = { who: 'ai' | 'me'; text: string };
@@ -171,7 +170,7 @@ export default function Site({ content: c, github }: { content: SiteContent; git
       <div className="progress" aria-hidden="true" />
       <div className={`stack${wave ? ' tilt' : ''}`} key={wave ? `w${wave.n}` : 'still'}>
         <header className="hdr">
-          <a href="#top" className="logo" aria-label={c.meta.brand}><LogoMark size={34} /></a>
+          <a href="#top" className="logo">{c.meta.brand}<span>.</span></a>
           <nav className="nav" aria-label="Sections">
             {links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>

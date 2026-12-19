@@ -25,7 +25,7 @@ export async function login(_prev: string | null, form: FormData): Promise<strin
 
 export async function logout(): Promise<void> {
   await endSession();
-  redirect('/admin');
+  redirect('/');
 }
 
 export async function save(json: string): Promise<{ ok: boolean; error?: string }> {
